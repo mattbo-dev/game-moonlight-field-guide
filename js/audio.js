@@ -163,4 +163,7 @@
   A.ring = go((t, i) => tone(t, PENTA[i % 9], 1.6, 0.15, { a: 0.05, lp: 850, rev: 1 }));
   A.kickBall = go(t => { tone(t, 40, 0.16, 0.3, { lp: 420, a: 0.004, rev: 0.2 }); tone(t + 0.02, 57, 0.3, 0.09, { rev: 0.6 }); });
   A.whale = go((t, v) => { v = v || 1; for (let k = 0; k < 2; k++) { const s = t + k * 3.1, g = ctx.createGain(), o = osc('sine', 196, s, s + 5), o2 = osc('triangle', 196, s, s + 5), l = filt('lowpass', 900), h = ctx.createGain(); h.gain.value = 0.3; [o, o2].forEach(x => { x.frequency.setValueAtTime(k ? 294 : 196, s); x.frequency.linearRampToValueAtTime(k ? 220 : 330, s + 1.5); x.frequency.linearRampToValueAtTime(k ? 262 : 247, s + 3); }); env(g, s, 0.6, 0.2 * v, 0.8, 0.8, 0.5, s + 2.4); o.connect(l); o2.connect(h); h.connect(l); l.connect(g); const d = ctx.createGain(); d.gain.value = 0.5; g.connect(d); d.connect(sfx); g.connect(verbIn); } });
+
+  /* Sound is only decoration: if a phone's sound system breaks, the button that was pressed must still do its work. */
+  for (const k of Object.keys(A)) if (typeof A[k] === 'function') { const f = A[k]; A[k] = (...v) => { try { return f(...v); } catch (e) { if (!A.broken) { A.broken = true; console.warn('sound: ' + e.message); } } }; }
 })();

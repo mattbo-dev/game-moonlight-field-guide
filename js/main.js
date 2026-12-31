@@ -46,7 +46,7 @@
   const fb = document.getElementById('coverFull'); if (MFG.ui.canFull) { fb.hidden = false; fb.addEventListener('click', e => { e.stopPropagation(); MFG.ui.fullScreen(); }); }
   /* on an iPhone or iPad, on its own address, that place belongs to the icon for the Home Screen */
   const hb = document.getElementById('coverHome'); if (MFG.ui.canPut === 'apple') { hb.hidden = false; hb.addEventListener('click', e => { e.stopPropagation(); MFG.ui.homeScreen(null, true); }); }
-  addEventListener('keydown', e => { if (!opened && e.target !== fb && e.target !== hb && !document.querySelector('#ui .shade') && ['Enter', ' ', 'Escape'].includes(e.key)) { e.preventDefault(); openBook(); } });
+  addEventListener('keydown', e => { if (!opened && !e.defaultPrevented && e.target !== fb && e.target !== hb && !document.querySelector('#ui .shade') && ['Enter', ' ', 'Escape'].includes(e.key)) { e.preventDefault(); openBook(); } });
 
   function boot() {
     const c = document.getElementById('view');

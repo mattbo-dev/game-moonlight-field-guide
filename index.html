@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moonlight Field Guide</title>
+<meta name="claude:search" content="Moonlight Field Guide is a cozy 3D exploration game for children. The player walks through six night-time habitats with a lantern and a fox, reads riddles to find shy glowing animals, and brings them home to a floating sanctuary that grows. It has a deep purple storybook look, animal cards with real facts, a hidden story to read, and generated synth music. Also known as an animal finding game, a nature guide game, or a gentle hide and seek.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1b0f33">
+<meta name="description" content="A cozy 3D night walk with a lantern and a fox. Read the clues, find shy animals, and bring them home.">
+<!-- For the Home Screen, when the game has its own web address. Inside another page, that page decides the icon. -->
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<script>
+/* The manifest tells an icon where to open. On Apple devices it is left out: there an icon then opens the very address it was made from, and her animals travel in that address (see js/pocket.js). The tags around this do the rest. */
+if (!/^Apple/.test(navigator.vendor || '')) document.head.insertAdjacentHTML('beforeend', '<link rel="manifest" href="manifest.json">');
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Field Guide">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Moonlight Field Guide Game View"></canvas>
+<div id="ui"></div>
+<div id="splash" role="button" tabindex="0" aria-label="Tap To Open">
+  <div class="cover">
+    <svg viewBox="0 0 120 120" class="crest" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#ffd79a" stroke-width="1.6"/><path d="M74 26a36 36 0 1 0 14 58A40 40 0 0 1 74 26z" fill="#ffd79a"/><path d="M80 47l2.6 6.4 6.4 2.6-6.4 2.6L80 65l-2.6-6.4L71 56l6.4-2.6zM95 33l1.5 3.5 3.5 1.5-3.5 1.5L95 43l-1.5-3.5L90 38l3.5-1.5z" fill="#fff1d2"/><path d="M41 66c4-6 11-8 17-5l3-6 4 7c5 2 7 6 7 11-5 6-14 9-22 7-5-1-9-6-9-14z" fill="#4b2390"/></svg>
+    <h1>Moonlight<br>Field Guide</h1>
+    <p id="splashMsg">Lighting The Lantern</p>
+  </div>
+  <button id="coverFull" class="fsb" type="button" aria-label="Full Screen" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h7v2.600H5.600V10H3zM14 3h7v7h-2.600V5.600H14zM3 14h2.600v4.400H10V21H3zM18.400 14H21v7h-7v-2.600h4.400z"/></svg><span>Full Screen</span></button>
+  <button id="coverHome" type="button" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.500 1.500h9A2.500 2.500 0 0 1 19 4v16a2.500 2.500 0 0 1-2.500 2.500h-9A2.500 2.500 0 0 1 5 20V4a2.500 2.500 0 0 1 2.500-2.500z"/><path d="M13.200 7a4.700 4.700 0 1 0 2.800 6.800A5.200 5.200 0 0 1 13.200 7z" fill="#2c1955"/></svg><span>On My Home Screen</span></button>
+</div>
+<noscript>This Game Needs JavaScript To Run.</noscript>
+<script>
+/* The two fonts come from another address. They may arrive late or never, so nothing waits for them. */
+(function () { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Delius&display=swap'; document.head.appendChild(l); })();
+/* If a file does not arrive, say so and offer another try instead of waiting forever. */
+(function () {
+  var msg = document.getElementById('splashMsg'), cover = document.getElementById('splash');
+  var fail = function (late) { if (window.MFG_FAILED || (window.MFG_OPEN && late !== true)) return; window.MFG_FAILED = true; msg.textContent = 'The Lantern Went Out. Tap To Try Again'; cover.onclick = function () { location.reload(); }; };
+  addEventListener('error', function (e) { if (e.message || (e.target && e.target.tagName === 'SCRIPT')) fail(); }, true);
+  /* without its style sheet nothing would be in its place; that is judged only once everything has arrived */
+  addEventListener('load', function () { if (getComputedStyle(document.documentElement).getPropertyValue('--paper')) return; fail(true); cover.innerHTML = '<p style="font:22px/1.5 sans-serif">The Lantern Went Out. Tap To Try Again</p>'; cover.style.cssText = 'position:fixed;inset:0;z-index:99;display:grid;place-content:center;text-align:center;padding:24px;background:#150a2b;color:#ffe3b8;cursor:pointer'; });
+})();
+</script>
+<script src="lib/three.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/data.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/pocket.js"></script>
+<script src="js/sculpt.js"></script>
+<script src="js/render.js"></script>
+<script src="js/props.js"></script>
+<script src="js/creatures.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/world.js"></script>
+<script src="js/sanctuary.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/stress.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

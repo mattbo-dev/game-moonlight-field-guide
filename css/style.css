@@ -154,7 +154,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 32px;
 .strs { display: grid; gap: 5px; } .strs div { display: grid; grid-template-columns: 158px minmax(0, 1fr) 38px; gap: 9px; align-items: center; font-size: 15.5px; } .strs i { height: 13px; border-radius: 7px; background: var(--paper2); overflow: hidden; } .strs u { display: block; height: 100%; background: #7a3fd0; } .strs b { text-align: right; color: #5a2ba6; }
 .panel textarea { display: block; width: 100%; margin-top: 8px; font: 16px/1.35 var(--text); color: var(--ink); background: #fff9; border: 2px solid #b698ea; border-radius: 12px; padding: 9px 11px; -webkit-user-select: text; user-select: text; resize: none; pointer-events: auto; touch-action: pan-y; }
 /* full screen buttons */
-.menu .fsb, .menu .hsb { position: absolute; top: calc(12px + var(--st)); right: calc(12px + var(--sr)); }
+.menu .fsb, .menu .hsb { position: absolute; top: calc(12px + var(--st)); right: calc(12px + var(--sr)); } .menu .hsb2 { right: calc(74px + var(--sr)); } @media (max-width: 720px) and (orientation: portrait) { .menu .hsb2 { right: auto; left: calc(12px + var(--sl)); } } /* beside full screen, or on an upright phone in the other corner, clear of the title */
 #coverFull, #coverHome { position: absolute; top: calc(14px + var(--st)); right: calc(14px + var(--sr)); display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 9px 18px; border-radius: 24px; background: #2c1955; color: #efe4ff; box-shadow: inset 0 0 0 2px #8f66dc; font: 18px/1.1 var(--title); } #coverFull[hidden], #coverHome[hidden] { display: none; } #coverFull svg, #coverHome svg { width: 24px; height: 24px; }
 /* on my home screen: her icon as it will look, and the way to it */
 #ui.over { z-index: 60; } .nb { white-space: nowrap; } .btn.wide { width: 100%; }
@@ -167,3 +167,5 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 32px;
 @media (min-width: 721px) and (max-width: 960px) and (min-height: 501px) { .moon { left: calc(26px + var(--sl) + min(350px, 40vw)); margin-left: 0; } }
 @media (max-height: 500px) and (orientation: landscape) { .moon { left: calc(26px + var(--sl) + min(330px, 40vw)); margin-left: 0; } }
 @media (max-height: 300px) and (orientation: landscape) { .moon { left: calc(22px + var(--sl) + min(330px, 44vw)); width: 118px; } }
+/* on small upright phones the title stays clear of the round buttons in the corners */
+@media (max-width: 720px) and (min-height: 560px) and (orientation: portrait) { .menu { padding-top: calc(max(7vh, 58px) + var(--st)); } }

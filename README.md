@@ -10,7 +10,7 @@ It runs on phones, tablets and computers. There is nothing to install and no acc
 
 On an iPhone or iPad, open the link in Safari and tap **On My Home Screen** on the cover. The game shows the steps for that device. From its own icon it fills the whole screen, and Safari does not clear its save.
 
-On Android the same page is in the game's Settings.
+On Android it is behind the little phone on the main menu.
 
 ## How it is made
 
